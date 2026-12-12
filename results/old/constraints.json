@@ -1,0 +1,98 @@
+{
+  "byC": {
+    "2": {
+      "vote": {
+        "nonlinear": 30467,
+        "linear": 9060,
+        "total": 39527,
+        "public": 16
+      },
+      "partialdec": {
+        "nonlinear": 8541,
+        "linear": 186,
+        "total": 8727,
+        "public": 10
+      },
+      "combine": {
+        "nonlinear": 15113,
+        "linear": 157,
+        "total": 15270,
+        "public": 21
+      }
+    },
+    "5": {
+      "vote": {
+        "nonlinear": 49715,
+        "linear": 9753,
+        "total": 59468,
+        "public": 28
+      },
+      "partialdec": {
+        "nonlinear": 15444,
+        "linear": 192,
+        "total": 15636,
+        "public": 22
+      },
+      "combine": {
+        "nonlinear": 36644,
+        "linear": 388,
+        "total": 37032,
+        "public": 48
+      }
+    },
+    "10": {
+      "vote": {
+        "nonlinear": 81855,
+        "linear": 10928,
+        "total": 92783,
+        "public": 48
+      },
+      "partialdec": {
+        "nonlinear": 26949,
+        "linear": 202,
+        "total": 27151,
+        "public": 42
+      },
+      "combine": {
+        "nonlinear": 72529,
+        "linear": 773,
+        "total": 73302,
+        "public": 93
+      }
+    },
+    "20": {
+      "vote": {
+        "nonlinear": 146360,
+        "linear": 13353,
+        "total": 159713,
+        "public": 88
+      },
+      "partialdec": {
+        "nonlinear": 49959,
+        "linear": 222,
+        "total": 50181,
+        "public": 82
+      },
+      "combine": {
+        "nonlinear": 144299,
+        "linear": 1543,
+        "total": 145842,
+        "public": 183
+      }
+    }
+  },
+  "common": {
+    "register": {
+      "nonlinear": 12505,
+      "linear": 13975,
+      "total": 26480,
+      "public": 19
+    },
+    "escrow": {
+      "nonlinear": 11892,
+      "linear": 2393,
+      "total": 14285,
+      "public": 6
+    }
+  }
+}

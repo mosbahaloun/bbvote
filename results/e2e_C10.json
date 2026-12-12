@@ -1,0 +1,117 @@
+{
+  "C": 10,
+  "T": 3,
+  "trustees": 5,
+  "gas": {
+    "deploy Poseidon2": {
+      "mean": 2157126,
+      "n": 1
+    },
+    "deploy Poseidon4": {
+      "mean": 3569887,
+      "n": 1
+    },
+    "deploy Poseidon5": {
+      "mean": 4261625,
+      "n": 1
+    },
+    "deploy Poseidon6": {
+      "mean": 5162502,
+      "n": 1
+    },
+    "deploy VoteVerifier": {
+      "mean": 1947241,
+      "n": 1
+    },
+    "deploy VoteBatchVerifier": {
+      "mean": 1772800,
+      "n": 1
+    },
+    "deploy RegisterVerifier": {
+      "mean": 931432,
+      "n": 1
+    },
+    "deploy PartialDecVerifier": {
+      "mean": 1736371,
+      "n": 1
+    },
+    "deploy CombineVerifier": {
+      "mean": 3523467,
+      "n": 1
+    },
+    "deploy CancelVerifier": {
+      "mean": 469647,
+      "n": 1
+    },
+    "deploy Election": {
+      "mean": 3823665,
+      "n": 1
+    },
+    "approveKeys": {
+      "mean": 323480,
+      "n": 3
+    },
+    "registerBatch (16 leaves)": {
+      "mean": 868468,
+      "n": 2
+    },
+    "castVote": {
+      "mean": 626229,
+      "n": 9
+    },
+    "submitCancellation": {
+      "mean": 291392,
+      "n": 1
+    },
+    "postAggregate": {
+      "mean": 1012151,
+      "n": 1
+    },
+    "submitPartial": {
+      "mean": 1039270,
+      "n": 3
+    },
+    "finalize": {
+      "mean": 1224477,
+      "n": 1
+    }
+  },
+  "ms": {
+    "DKG x3 (5 trustees, JS)": {
+      "mean": 5421,
+      "n": 1
+    },
+    "escrow proof (voter)": {
+      "mean": 579,
+      "n": 20
+    },
+    "register append proof (EA, 16 leaves)": {
+      "mean": 1107,
+      "n": 2
+    },
+    "vote proof (voter, C=10)": {
+      "mean": 3013,
+      "n": 9
+    },
+    "cancellation proof (EA)": {
+      "mean": 910,
+      "n": 1
+    },
+    "mix + tags + comparisons (10 ballots, 2 mixers, 16 rounds, JS)": {
+      "mean": 38062,
+      "n": 1
+    },
+    "audit of mix transcript (JS)": {
+      "mean": 38604,
+      "n": 1
+    },
+    "partial decryption proof (trustee, C=10)": {
+      "mean": 1628,
+      "n": 3
+    },
+    "combine proof (anyone, C=10, T=3)": {
+      "mean": 4822,
+      "n": 1
+    }
+  }
+}

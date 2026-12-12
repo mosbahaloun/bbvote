@@ -1,0 +1,48 @@
+{
+  "C": 5,
+  "singleCastVote": 503304,
+  "batches": [
+    {
+      "batch": 1,
+      "gasTotal": 580688,
+      "gasPerBallot": 580688,
+      "saving": "-15.4%",
+      "proveMsPerBallot": 1969
+    },
+    {
+      "batch": 4,
+      "gasTotal": 970410,
+      "gasPerBallot": 242603,
+      "saving": "51.8%",
+      "proveMsPerBallot": 1941
+    },
+    {
+      "batch": 8,
+      "gasTotal": 1498111,
+      "gasPerBallot": 187264,
+      "saving": "62.8%",
+      "proveMsPerBallot": 1960
+    },
+    {
+      "batch": 16,
+      "gasTotal": 2584548,
+      "gasPerBallot": 161534,
+      "saving": "67.9%",
+      "proveMsPerBallot": 1960
+    },
+    {
+      "batch": 32,
+      "gasTotal": 4901069,
+      "gasPerBallot": 153158,
+      "saving": "69.6%",
+      "proveMsPerBallot": 1964
+    },
+    {
+      "batch": 64,
+      "gasTotal": 10382642,
+      "gasPerBallot": 162229,
+      "saving": "67.8%",
+      "proveMsPerBallot": 1948
+    }
+  ]
+}
