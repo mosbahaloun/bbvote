@@ -26,7 +26,7 @@ describe(`Ballot rules with one circuit (C=${C})`, function () {
 
   async function attempt(mode, v) {
     const p = { ...base, ...mode };
-    const b = pr.makeBallot(voter, { ...p, vmin: 0n, vmax: 65535n, uniq: 0n, sq: 0n, smin: 0n, smax: 1n << 39n, weighted: 0n }, tree, 0, 0, 0, v);
+    const b = pr.makeBallot(voter, { ...p, vmin: 0n, vmax: 65535n, uniq: 0n, sq: 0n, smin: 0n, smax: 1n << 39n, weighted: 0n }, tree, 0, 0, v);
     Object.assign(b.input, pr.paramInputs(p), { paramsHash: pr.paramsHash(p) });
     b.input.paramsHash = pr.paramsHash(p);
     const out = await prove(DIR, "vote", b.input);

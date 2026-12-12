@@ -40,7 +40,7 @@ describe(`Election core protocol (C=${C}, ${T}-of-${NT} trustees, batch size 1)`
   const cancelledVoters = new Set();
   const regBatches = [];
   const expected = Array(C).fill(0n);
-  const cast = []; // { voter, v, epoch, k, index }
+  const cast = []; // { voter, v, epoch }
 
   before(async function () {
     await c.init();
@@ -169,9 +169,9 @@ describe(`Election core protocol (C=${C}, ${T}-of-${NT} trustees, batch size 1)`
     await time(100);
   });
 
-  async function vote(voter, v, k, opts = {}) {
+  async function vote(voter, v, opts = {}) {
     const epoch = Number(await election.currentEpoch());
-    const b = pr.makeBallot(voter, params, tree, voter.leafIndex, epoch, k, v);
+    const b = pr.makeBallot(voter, params, tree, voter.leafIndex, epoch, v);
     const p = await prove(DIR, "vote", b.input);
     noteT(`vote proof (voter, C=${C})`, p.ms);
     const args = [b.pub.tau, b.pub.epoch, b.pub.enf, b.pub.ballot.flat(), sol(p.proof)];
@@ -185,23 +185,23 @@ describe(`Election core protocol (C=${C}, ${T}-of-${NT} trustees, batch size 1)`
     for (let i = 0; i < 6; i++) {
       const v = Array(C).fill(0n);
       v[i % C] = 10n;
-      const r = await vote(voters[i], v, 0, { from: i % 2 ? relayer : outsider });
-      cast.push({ voter: i, v, epoch: r.epoch, k: 0 });
+      const r = await vote(voters[i], v, { from: i % 2 ? relayer : outsider });
+      cast.push({ voter: i, v, epoch: r.epoch });
     }
-    // voter 2 changes their mind in the same epoch (k = 1)
+    // voter 2 changes their mind in the same epoch
     const v2 = Array(C).fill(0n); v2[0] = 5n; v2[1] = 5n;
-    await vote(voters[2], v2, 1);
-    cast.push({ voter: 2, v: v2, epoch: 0, k: 1 });
+    await vote(voters[2], v2);
+    cast.push({ voter: 2, v: v2, epoch: 0 });
 
     await time(EPOCH);
     // epoch 1: voter 1 (coerced earlier) re-votes
     const v1 = Array(C).fill(0n); v1[C - 2] = 3n; v1[C - 1] = 7n;
-    await vote(voters[1], v1, 0);
-    cast.push({ voter: 1, v: v1, epoch: 1, k: 0 });
+    await vote(voters[1], v1);
+    cast.push({ voter: 1, v: v1, epoch: 1 });
     // voter 7 votes for the first time
     const v7 = Array(C).fill(0n); v7[0] = 4n; v7[C - 1] = 6n;
-    await vote(voters[7], v7, 0);
-    cast.push({ voter: 7, v: v7, epoch: 1, k: 0 });
+    await vote(voters[7], v7);
+    cast.push({ voter: 7, v: v7, epoch: 1 });
     expect(await election.ballotCount()).to.equal(9n);
 
     // expected tally = latest ballot per voter
@@ -213,7 +213,7 @@ describe(`Election core protocol (C=${C}, ${T}-of-${NT} trustees, batch size 1)`
   it("rejects replayed tags, stale epochs, altered ciphertexts and forged roots", async function () {
     const epoch = Number(await election.currentEpoch());
     const v = Array(C).fill(0n); v[0] = 10n;
-    const b = pr.makeBallot(voters[9], params, tree, voters[9].leafIndex, epoch, 0, v);
+    const b = pr.makeBallot(voters[9], params, tree, voters[9].leafIndex, epoch, v);
     const p = await prove(DIR, "vote", b.input);
     const good = [b.pub.tau, b.pub.epoch, b.pub.enf, b.pub.ballot.flat(), sol(p.proof)];
 
@@ -224,13 +224,13 @@ describe(`Election core protocol (C=${C}, ${T}-of-${NT} trustees, batch size 1)`
     await expect(election.castVote(good[0], BigInt(epoch) + 1n, good[2], good[3], good[4])).to.be.revertedWith("stale epoch");
     // valid once ...
     await election.castVote(...good);
-    cast.push({ voter: 9, v, epoch, k: 0 });
+    cast.push({ voter: 9, v, epoch });
     expected[0] += 10n;
     // ... but never twice
     await expect(election.castVote(...good)).to.be.revertedWith("tag used");
 
     // a ballot proven in an earlier epoch cannot be posted later (blocks old-ballot replay)
-    const b2 = pr.makeBallot(voters[10], params, tree, voters[10].leafIndex, epoch, 0, v);
+    const b2 = pr.makeBallot(voters[10], params, tree, voters[10].leafIndex, epoch, v);
     const p2 = await prove(DIR, "vote", b2.input);
     await time(EPOCH);
     await expect(election.castVote(b2.pub.tau, b2.pub.epoch, b2.pub.enf, b2.pub.ballot.flat(), sol(p2.proof))).to.be.revertedWith("stale epoch");
@@ -239,19 +239,16 @@ describe(`Election core protocol (C=${C}, ${T}-of-${NT} trustees, batch size 1)`
     const ghost = pr.newVoter();
     const fakeTree = new MerkleTree(20); fakeTree.append([ghost.leaf]);
     const e2 = Number(await election.currentEpoch());
-    const fb = pr.makeBallot(ghost, params, fakeTree, 0, e2, 0, v);
+    const fb = pr.makeBallot(ghost, params, fakeTree, 0, e2, v);
     const fp = await prove(DIR, "vote", fb.input);
     await expect(election.castVote(fb.pub.tau, fb.pub.epoch, fb.pub.enf, fb.pub.ballot.flat(), sol(fp.proof))).to.be.revertedWith("bad ballot proof");
   });
 
-  it("cannot prove ballots outside the choice space or beyond the epoch limit", async function () {
+  it("cannot prove ballots outside the choice space", async function () {
     const epoch = Number(await election.currentEpoch());
-    const over = pr.makeBallot(voters[11], { ...params, smax: 100n }, tree, voters[11].leafIndex, epoch, 0, [10n, 10n, ...Array(C - 2).fill(0n)]);
+    const over = pr.makeBallot(voters[11], { ...params, smax: 100n }, tree, voters[11].leafIndex, epoch, [10n, 10n, ...Array(C - 2).fill(0n)]);
     over.input.smax = params.smax; over.input.paramsHash = pr.paramsHash(params); // claim the real election
     await expect(prove(DIR, "vote", over.input)).to.be.rejected; // 20 points > budget of 10
-    const neg = pr.makeBallot(voters[11], params, tree, voters[11].leafIndex, epoch, 0, [10n, ...Array(C - 1).fill(0n)]);
-    neg.input.k = 3n; // k must be < Kep = 3
-    await expect(prove(DIR, "vote", neg.input)).to.be.rejected;
   });
 
   it("in-person override: the EA posts an anonymous, proven cancellation entry", async function () {

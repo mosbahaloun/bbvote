@@ -3,3 +3,4 @@ build/
 artifacts/
 cache/
 .DS_Store
+report.md

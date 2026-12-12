@@ -21,7 +21,7 @@ async function check(dir, name, input) {
   tree.append(voters.map(v => v.leaf));
   await check("build/common", "register", { oldRoot: old, newRoot: tree.root(), subIndex: 0, leaves: voters.map(v => v.leaf), siblings: sib.pathElements });
   await check("build/common", "escrow", pr.makeEscrow(voters[0], p).input);
-  const b = pr.makeBallot(voters[3], p, tree, 3, 5, 2, [3, 0, 7, 0, 0]);
+  const b = pr.makeBallot(voters[3], p, tree, 3, 5, [3, 0, 7, 0, 0]);
   await check("build/C5", "vote", b.input);
   // partial decryption + combine on a single-ballot aggregate
   const A = pr.aggregate([b.pub.ballot], C);

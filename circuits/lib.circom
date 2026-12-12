@@ -15,6 +15,18 @@ function BASE8() {
     ];
 }
 
+// Nullifier base H: a second generator of the prime-order subgroup with
+// unknown discrete log relative to BASE8 (nothing up my sleeve). It is
+// lib/crypto.js pedersenH(): try-and-increment on Poseidon(0x50454452 "PEDR",
+// ctr) decoded as a packed point (ctr = 0 succeeds), times the cofactor 8;
+// checked L*H = identity and H != identity.
+function NULLIFIER_BASE() {
+    return [
+        18145466697110931438991568774489992605939804972939006847452254873154109881504,
+        6711909130755065496356243141987865037313346180860710307466831922715880401704
+    ];
+}
+
 // Compile-time Baby Jubjub point addition (twisted Edwards, a = 168700, d = 168696).
 function babyAddConst(x1, y1, x2, y2) {
     var a = 168700;
@@ -161,14 +173,15 @@ template ParamsHash() {
     out <== ph.out;
 }
 
-// nf * G with a canonical (alias-checked) bit decomposition, so every
-// credential has exactly one encoded nullifier point.
+// nf * H with a canonical (alias-checked) bit decomposition, so every
+// credential has exactly one encoded nullifier point. H = NULLIFIER_BASE(),
+// not BASE8, so the Phase 5 tag z*nf*H cannot be computed from nf and Z = z*G.
 template NullifierPoint() {
     signal input nf;
     signal output out[2];
     component bits = Num2Bits_strict();
     bits.in <== nf;
-    component mul = EscalarMulFix(254, BASE8());
+    component mul = EscalarMulFix(254, NULLIFIER_BASE());
     for (var i = 0; i < 254; i++) mul.e[i] <== bits.out[i];
     out[0] <== mul.out[0];
     out[1] <== mul.out[1];

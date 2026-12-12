@@ -4,45 +4,45 @@
   "batches": [
     {
       "batch": 1,
-      "gasTotal": 798153,
-      "gasPerBallot": 798153,
+      "gasTotal": 798165,
+      "gasPerBallot": 798165,
       "saving": "-21.6%",
-      "proveMsPerBallot": 3240
+      "proveMsPerBallot": 3236
     },
     {
       "batch": 4,
-      "gasTotal": 1288808,
-      "gasPerBallot": 322202,
+      "gasTotal": 1288748,
+      "gasPerBallot": 322187,
       "saving": "50.9%",
-      "proveMsPerBallot": 3247
+      "proveMsPerBallot": 3280
     },
     {
       "batch": 8,
-      "gasTotal": 1952413,
-      "gasPerBallot": 244052,
+      "gasTotal": 1952437,
+      "gasPerBallot": 244055,
       "saving": "62.8%",
-      "proveMsPerBallot": 3271
+      "proveMsPerBallot": 3231
     },
     {
       "batch": 16,
-      "gasTotal": 3315418,
-      "gasPerBallot": 207214,
+      "gasTotal": 3315634,
+      "gasPerBallot": 207227,
       "saving": "68.4%",
-      "proveMsPerBallot": 3229
+      "proveMsPerBallot": 3255
     },
     {
       "batch": 32,
-      "gasTotal": 6208448,
-      "gasPerBallot": 194014,
+      "gasTotal": 6208268,
+      "gasPerBallot": 194008,
       "saving": "70.5%",
-      "proveMsPerBallot": 3294
+      "proveMsPerBallot": 3281
     },
     {
       "batch": 64,
-      "gasTotal": 12953347,
-      "gasPerBallot": 202396,
+      "gasTotal": 12952627,
+      "gasPerBallot": 202385,
       "saving": "69.2%",
-      "proveMsPerBallot": 3244
+      "proveMsPerBallot": 3284
     }
   ]
 }

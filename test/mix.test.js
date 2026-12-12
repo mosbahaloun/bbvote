@@ -39,7 +39,7 @@ describe("Phase 5 v2: mix, tag, cancel, keep latest (off-chain)", function () {
       [5, [4n, 4n, 2n]],
     ];
     ballots = script.map(([who, v], index) => {
-      const b = pr.makeBallot(voters[who], params, tree, who, 0, index % 3, v);
+      const b = pr.makeBallot(voters[who], params, tree, who, 0, v);
       return { index, enf: b.pub.enf, ballot: b.pub.ballot, who, v };
     });
     // expected: latest ballot per voter, voter 3 cancelled

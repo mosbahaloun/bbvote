@@ -8,15 +8,15 @@ include "./lib.circom";
   Public inputs
     paramsHash   hash of all election parameters (keys, ballot rules, eid, ...)
     root         eligibility tree root the voter proves membership against
-    tau          per-ballot tag  = H(sk, eid, epoch, k), k < Kep
-    epoch        voting epoch the ballot belongs to
+    tau          per-ballot tag  = H(enf[0], enf[1], enf[2], enf[3])
+    epoch        voting epoch the ballot belongs to (checked by the contract)
     enf[4]       Enc_YC(nf * G), nf = H(sk, eid)   (the nullifier is never public)
     ballot[C][4] Enc_YE(v_j * G) for each ballot field j
 
   The circuit proves:
     1. the parameters hash to paramsHash
     2. H(H(sk), w) is a leaf under root
-    3. tau is well formed and k < Kep
+    3. tau is the hash of enf
     4. enf encrypts H(sk, eid) * G under YC
     5. every ballot ciphertext encrypts v_j * G under YE
     6. v lies in the choice space:
@@ -51,7 +51,6 @@ template Vote(DEPTH, C, VBITS, SBITS, KBITS) {
     signal input w;
     signal input pathElements[DEPTH];
     signal input pathIndices[DEPTH];
-    signal input k;
     signal input v[C];
     signal input r[C];
     signal input rnf;
@@ -94,21 +93,13 @@ template Vote(DEPTH, C, VBITS, SBITS, KBITS) {
     }
     mr.root === root;
 
-    // 3. tag
-    component kBits = Num2Bits(KBITS);
-    kBits.in <== k;
-    component kepBits = Num2Bits(KBITS);
-    kepBits.in <== Kep;
-    component kLt = LessThan(KBITS);
-    kLt.in[0] <== k;
-    kLt.in[1] <== Kep;
-    kLt.out === 1;
-
+    // 3. tag: a hash of the public encrypted nullifier (fresh randomness per
+    //    ballot), so it cannot be recomputed from sk
     component tauH = Poseidon(4);
-    tauH.inputs[0] <== sk;
-    tauH.inputs[1] <== eid;
-    tauH.inputs[2] <== epoch;
-    tauH.inputs[3] <== k;
+    tauH.inputs[0] <== enf[0];
+    tauH.inputs[1] <== enf[1];
+    tauH.inputs[2] <== enf[2];
+    tauH.inputs[3] <== enf[3];
     tauH.out === tau;
 
     // 4. encrypted nullifier

@@ -24,7 +24,7 @@ describe(`Batch submission (C=${C}, sizes ${SIZES.join("/")})`, function () {
   let election, params, tree, voters, signers;
   const results = [];
   let single;
-  let pool = [];
+  let cursor = 0;
 
   async function deployPoseidon(n) {
     const f = new ethers.ContractFactory(poseidonContract.generateABI(n), poseidonContract.createCode(n), signers[0]);
@@ -85,23 +85,17 @@ describe(`Batch submission (C=${C}, sizes ${SIZES.join("/")})`, function () {
     await time(100);
   });
 
-  // fresh (voter, k) pairs for the current epoch; move to the next epoch when used up
+  // n ballot slots in the current epoch, cycling through the voters; a voter
+  // may cast any number of ballots per epoch (each ballot has a fresh tag)
   async function nextSlots(n) {
-    if (pool.length < n) {
-      if (pool.epochUsed) await time(EPOCH);
-      const epoch = Number(await election.currentEpoch());
-      pool = [];
-      for (let k = 0; k < Number(params.Kep); k++) for (const v of voters) pool.push({ v, k, epoch });
-      pool.epochUsed = true;
-      if (pool.length < n) throw new Error(`batch of ${n} needs more voters or a larger Kep`);
-    }
-    return pool.splice(0, n);
+    const epoch = Number(await election.currentEpoch());
+    return Array.from({ length: n }, () => ({ v: voters[cursor++ % voters.length], epoch }));
   }
 
   async function ballotIn(slot) {
     const v = Array(C).fill(0n);
     v[Number(slot.v.leafIndex) % C] = 10n;
-    const b = pr.makeBallot(slot.v, params, tree, slot.v.leafIndex, slot.epoch, slot.k, v);
+    const b = pr.makeBallot(slot.v, params, tree, slot.v.leafIndex, slot.epoch, v);
     const p = await prove(DIR, "vote", b.input);
     return { tau: b.pub.tau, epoch: b.pub.epoch, enf: b.pub.enf, ballot: b.pub.ballot.flat(), pf: sol(p.proof) };
   }
