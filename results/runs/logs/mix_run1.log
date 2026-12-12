@@ -1,0 +1,17 @@
+Compiled 6 Solidity files successfully (evm target: paris).
+
+
+  Phase 5 v2: mix, tag, cancel, keep latest (off-chain)
+      stats: {"ballots":9,"cancelEntries":1,"droppedByCancel":1,"comparisons":3,"counted":5,"ms":{"mix":11693,"tags":5082,"comparisons":12773}}
+      result: 7, 20, 23 | expected: 7, 20, 23
+    ✔ runs the mix-and-filter and counts the latest ballot of every non-cancelled voter (30205ms)
+      audit: 32282 ms
+    ✔ passes the public audit (32283ms)
+    ✔ detects a mixer that alters a ciphertext
+    ✔ detects a mixer that drops a ballot (5416ms)
+    ✔ detects a flipped comparison and a wrong kept set (53692ms)
+    ✔ detects a forged tag (11468ms)
+
+
+  6 passing (2m)
+

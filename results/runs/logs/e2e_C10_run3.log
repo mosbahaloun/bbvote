@@ -1,0 +1,135 @@
+
+
+  Election core protocol (C=10, 3-of-5 trustees, batch size 1)
+    ✔ deploys and approves keys with T trustee signatures (98ms)
+    ✔ registers voters in proven batches (escrow proofs checked by the EA) (16694ms)
+    ✔ freezes the root at registration close
+    ✔ accepts valid ballots from any relayer and supports re-voting across epochs (30448ms)
+    ✔ rejects replayed tags, stale epochs, altered ciphertexts and forged roots (10038ms)
+ERROR:  4 Error in template Vote_400 line: 200
+
+    ✔ cannot prove ballots outside the choice space (797ms)
+    ✔ in-person override: the EA posts an anonymous, proven cancellation entry (954ms)
+      result: 29, 5, 0, 10, 0, 10, 0, 0, 3, 13 | expected: 29, 5, 0, 10, 0, 10, 0, 0, 3, 13
+    ✔ tallies: blinded tags, latest-ballot filter, audit, proven partial decryptions and result (88081ms)
+{
+  "C": 10,
+  "T": 3,
+  "trustees": 5,
+  "gas": {
+    "deploy Poseidon2": {
+      "mean": 2157126,
+      "n": 1
+    },
+    "deploy Poseidon4": {
+      "mean": 3569887,
+      "n": 1
+    },
+    "deploy Poseidon5": {
+      "mean": 4261625,
+      "n": 1
+    },
+    "deploy Poseidon6": {
+      "mean": 5162502,
+      "n": 1
+    },
+    "deploy VoteVerifier": {
+      "mean": 1947217,
+      "n": 1
+    },
+    "deploy VoteBatchVerifier": {
+      "mean": 1772728,
+      "n": 1
+    },
+    "deploy RegisterVerifier": {
+      "mean": 931432,
+      "n": 1
+    },
+    "deploy PartialDecVerifier": {
+      "mean": 1736371,
+      "n": 1
+    },
+    "deploy CombineVerifier": {
+      "mean": 3523467,
+      "n": 1
+    },
+    "deploy CancelVerifier": {
+      "mean": 469647,
+      "n": 1
+    },
+    "deploy Election": {
+      "mean": 3823665,
+      "n": 1
+    },
+    "approveKeys": {
+      "mean": 323456,
+      "n": 3
+    },
+    "registerBatch (16 leaves)": {
+      "mean": 868534,
+      "n": 2
+    },
+    "castVote": {
+      "mean": 626214,
+      "n": 9
+    },
+    "submitCancellation": {
+      "mean": 291380,
+      "n": 1
+    },
+    "postAggregate": {
+      "mean": 1012175,
+      "n": 1
+    },
+    "submitPartial": {
+      "mean": 1039246,
+      "n": 3
+    },
+    "finalize": {
+      "mean": 1224477,
+      "n": 1
+    }
+  },
+  "ms": {
+    "DKG x3 (5 trustees, JS)": {
+      "mean": 5450,
+      "n": 1
+    },
+    "escrow proof (voter)": {
+      "mean": 550,
+      "n": 20
+    },
+    "register append proof (EA, 16 leaves)": {
+      "mean": 1163,
+      "n": 2
+    },
+    "vote proof (voter, C=10)": {
+      "mean": 3012,
+      "n": 9
+    },
+    "cancellation proof (EA)": {
+      "mean": 895,
+      "n": 1
+    },
+    "mix + tags + comparisons (10 ballots, 2 mixers, 16 rounds, JS)": {
+      "mean": 38432,
+      "n": 1
+    },
+    "audit of mix transcript (JS)": {
+      "mean": 39034,
+      "n": 1
+    },
+    "partial decryption proof (trustee, C=10)": {
+      "mean": 1600,
+      "n": 3
+    },
+    "combine proof (anyone, C=10, T=3)": {
+      "mean": 4757,
+      "n": 1
+    }
+  }
+}
+
+
+  8 passing (3m)
+

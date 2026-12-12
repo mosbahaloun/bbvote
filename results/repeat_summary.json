@@ -1,0 +1,1696 @@
+{
+  "generated": "2026-12-12T21:50:21.118Z",
+  "runsDir": "results/runs",
+  "e2e": {
+    "2": {
+      "runs": [
+        "e2e_C2_run1.json",
+        "e2e_C2_run2.json",
+        "e2e_C2_run3.json",
+        "e2e_C2_run4.json",
+        "e2e_C2_run5.json"
+      ],
+      "timingUnit": "ms",
+      "timing": {
+        "DKG x3 (5 trustees, JS)": {
+          "n": 5,
+          "mean": 5567,
+          "sd": 307.53617673373,
+          "min": 5384,
+          "max": 6102,
+          "values": [
+            6102,
+            5384,
+            5399,
+            5393,
+            5557
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "escrow proof (voter)": {
+          "n": 5,
+          "mean": 575,
+          "sd": 23.323807579381203,
+          "min": 561,
+          "max": 616,
+          "values": [
+            616,
+            562,
+            572,
+            564,
+            561
+          ],
+          "samplesPerRun": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "missingInRuns": 0
+        },
+        "register append proof (EA, 16 leaves)": {
+          "n": 5,
+          "mean": 1077.6,
+          "sd": 29.73718211263468,
+          "min": 1051,
+          "max": 1124,
+          "values": [
+            1054,
+            1072,
+            1087,
+            1124,
+            1051
+          ],
+          "samplesPerRun": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "missingInRuns": 0
+        },
+        "vote proof (voter, C=2)": {
+          "n": 5,
+          "mean": 1566.2,
+          "sd": 100.33543740872413,
+          "min": 1468,
+          "max": 1713,
+          "values": [
+            1618,
+            1468,
+            1490,
+            1713,
+            1542
+          ],
+          "samplesPerRun": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "missingInRuns": 0
+        },
+        "cancellation proof (EA)": {
+          "n": 5,
+          "mean": 961.6,
+          "sd": 101.28573443481565,
+          "min": 902,
+          "max": 1141,
+          "values": [
+            1141,
+            902,
+            923,
+            905,
+            937
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "mix + tags + comparisons (10 ballots, 2 mixers, 16 rounds, JS)": {
+          "n": 5,
+          "mean": 26008.6,
+          "sd": 771.594971471432,
+          "min": 25464,
+          "max": 27370,
+          "values": [
+            27370,
+            25464,
+            25662,
+            25793,
+            25754
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "audit of mix transcript (JS)": {
+          "n": 5,
+          "mean": 27204.8,
+          "sd": 484.81408807913164,
+          "min": 26797,
+          "max": 28041,
+          "values": [
+            26982,
+            26797,
+            27058,
+            27146,
+            28041
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "partial decryption proof (trustee, C=2)": {
+          "n": 5,
+          "mean": 490.8,
+          "sd": 20.203960007879644,
+          "min": 467,
+          "max": 523,
+          "values": [
+            467,
+            523,
+            487,
+            490,
+            487
+          ],
+          "samplesPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "missingInRuns": 0
+        },
+        "combine proof (anyone, C=2, T=3)": {
+          "n": 5,
+          "mean": 1077.2,
+          "sd": 8.28854631404084,
+          "min": 1068,
+          "max": 1086,
+          "values": [
+            1073,
+            1073,
+            1068,
+            1086,
+            1086
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        }
+      },
+      "gas": {
+        "deploy Poseidon2": {
+          "identical": true,
+          "value": 2157126,
+          "values": [
+            2157126,
+            2157126,
+            2157126,
+            2157126,
+            2157126
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon4": {
+          "identical": true,
+          "value": 3569887,
+          "values": [
+            3569887,
+            3569887,
+            3569887,
+            3569887,
+            3569887
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon5": {
+          "identical": true,
+          "value": 4261625,
+          "values": [
+            4261625,
+            4261625,
+            4261625,
+            4261625,
+            4261625
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon6": {
+          "identical": true,
+          "value": 5162502,
+          "values": [
+            5162502,
+            5162502,
+            5162502,
+            5162502,
+            5162502
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy VoteVerifier": {
+          "identical": true,
+          "value": 826077,
+          "values": [
+            826077,
+            826077,
+            826077,
+            826077,
+            826077
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy VoteBatchVerifier": {
+          "identical": true,
+          "value": 1107719,
+          "values": [
+            1107719,
+            1107719,
+            1107719,
+            1107719,
+            1107719
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy RegisterVerifier": {
+          "identical": true,
+          "value": 931432,
+          "values": [
+            931432,
+            931432,
+            931432,
+            931432,
+            931432
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy PartialDecVerifier": {
+          "identical": true,
+          "value": 611857,
+          "values": [
+            611857,
+            611857,
+            611857,
+            611857,
+            611857
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy CombineVerifier": {
+          "identical": true,
+          "value": 1001496,
+          "values": [
+            1001496,
+            1001496,
+            1001496,
+            1001496,
+            1001496
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy CancelVerifier": {
+          "identical": true,
+          "value": 469647,
+          "values": [
+            469647,
+            469647,
+            469647,
+            469647,
+            469647
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Election": {
+          "identical": true,
+          "value": 3821329,
+          "values": [
+            3821329,
+            3821329,
+            3821329,
+            3821329,
+            3821329
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "approveKeys": {
+          "identical": false,
+          "value": null,
+          "values": [
+            323461,
+            323509,
+            323497,
+            323485,
+            323509
+          ],
+          "nPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "registerBatch (16 leaves)": {
+          "identical": false,
+          "value": null,
+          "values": [
+            868474,
+            868546,
+            868570,
+            868498,
+            868546
+          ],
+          "nPerRun": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "castVote": {
+          "identical": false,
+          "value": null,
+          "values": [
+            379388,
+            379388,
+            379375,
+            379369,
+            379385
+          ],
+          "nPerRun": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "submitCancellation": {
+          "identical": false,
+          "value": null,
+          "values": [
+            291606,
+            291582,
+            291594,
+            291618,
+            291618
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "postAggregate": {
+          "identical": false,
+          "value": null,
+          "values": [
+            278450,
+            278438,
+            278450,
+            278426,
+            278414
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "submitPartial": {
+          "identical": false,
+          "value": null,
+          "values": [
+            416996,
+            417008,
+            416996,
+            416996,
+            416996
+          ],
+          "nPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "finalize": {
+          "identical": false,
+          "value": null,
+          "values": [
+            492514,
+            492526,
+            492514,
+            492526,
+            492514
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "gasDiffers": [
+        "approveKeys",
+        "registerBatch (16 leaves)",
+        "castVote",
+        "submitCancellation",
+        "postAggregate",
+        "submitPartial",
+        "finalize"
+      ]
+    },
+    "5": {
+      "runs": [
+        "e2e_C5_run1.json",
+        "e2e_C5_run2.json",
+        "e2e_C5_run3.json",
+        "e2e_C5_run4.json",
+        "e2e_C5_run5.json"
+      ],
+      "timingUnit": "ms",
+      "timing": {
+        "DKG x3 (5 trustees, JS)": {
+          "n": 5,
+          "mean": 5481.2,
+          "sd": 63.47597970886309,
+          "min": 5444,
+          "max": 5594,
+          "values": [
+            5594,
+            5462,
+            5444,
+            5448,
+            5458
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "escrow proof (voter)": {
+          "n": 5,
+          "mean": 577.4,
+          "sd": 24.47039027069246,
+          "min": 551,
+          "max": 615,
+          "values": [
+            615,
+            579,
+            581,
+            551,
+            561
+          ],
+          "samplesPerRun": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "missingInRuns": 0
+        },
+        "register append proof (EA, 16 leaves)": {
+          "n": 5,
+          "mean": 1057.8,
+          "sd": 24.211567483333248,
+          "min": 1018,
+          "max": 1084,
+          "values": [
+            1084,
+            1065,
+            1062,
+            1018,
+            1060
+          ],
+          "samplesPerRun": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "missingInRuns": 0
+        },
+        "vote proof (voter, C=5)": {
+          "n": 5,
+          "mean": 1839.2,
+          "sd": 67.50703667026127,
+          "min": 1753,
+          "max": 1907,
+          "values": [
+            1907,
+            1871,
+            1883,
+            1753,
+            1782
+          ],
+          "samplesPerRun": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "missingInRuns": 0
+        },
+        "cancellation proof (EA)": {
+          "n": 5,
+          "mean": 908.6,
+          "sd": 28.970674828177543,
+          "min": 873,
+          "max": 940,
+          "values": [
+            940,
+            925,
+            922,
+            883,
+            873
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "mix + tags + comparisons (10 ballots, 2 mixers, 16 rounds, JS)": {
+          "n": 5,
+          "mean": 30470.2,
+          "sd": 74.42916095187424,
+          "min": 30387,
+          "max": 30585,
+          "values": [
+            30473,
+            30480,
+            30426,
+            30387,
+            30585
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "audit of mix transcript (JS)": {
+          "n": 5,
+          "mean": 33231.2,
+          "sd": 2950.0492707749813,
+          "min": 31541,
+          "max": 38449,
+          "values": [
+            32656,
+            31614,
+            31541,
+            31896,
+            38449
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "partial decryption proof (trustee, C=5)": {
+          "n": 5,
+          "mean": 986.8,
+          "sd": 160.94005095065677,
+          "min": 856,
+          "max": 1267,
+          "values": [
+            954,
+            921,
+            856,
+            936,
+            1267
+          ],
+          "samplesPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "missingInRuns": 0
+        },
+        "combine proof (anyone, C=5, T=3)": {
+          "n": 5,
+          "mean": 3076.2,
+          "sd": 334.061670953134,
+          "min": 2762,
+          "max": 3644,
+          "values": [
+            3038,
+            2951,
+            2762,
+            2986,
+            3644
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        }
+      },
+      "gas": {
+        "deploy Poseidon2": {
+          "identical": true,
+          "value": 2157126,
+          "values": [
+            2157126,
+            2157126,
+            2157126,
+            2157126,
+            2157126
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon4": {
+          "identical": true,
+          "value": 3569887,
+          "values": [
+            3569887,
+            3569887,
+            3569887,
+            3569887,
+            3569887
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon5": {
+          "identical": true,
+          "value": 4261625,
+          "values": [
+            4261625,
+            4261625,
+            4261625,
+            4261625,
+            4261625
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon6": {
+          "identical": true,
+          "value": 5162502,
+          "values": [
+            5162502,
+            5162502,
+            5162502,
+            5162502,
+            5162502
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy VoteVerifier": {
+          "identical": true,
+          "value": 1246744,
+          "values": [
+            1246744,
+            1246744,
+            1246744,
+            1246744,
+            1246744
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy VoteBatchVerifier": {
+          "identical": true,
+          "value": 1355027,
+          "values": [
+            1355027,
+            1355027,
+            1355027,
+            1355027,
+            1355027
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy RegisterVerifier": {
+          "identical": true,
+          "value": 931432,
+          "values": [
+            931432,
+            931432,
+            931432,
+            931432,
+            931432
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy PartialDecVerifier": {
+          "identical": true,
+          "value": 1036555,
+          "values": [
+            1036555,
+            1036555,
+            1036555,
+            1036555,
+            1036555
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy CombineVerifier": {
+          "identical": true,
+          "value": 1947181,
+          "values": [
+            1947181,
+            1947181,
+            1947181,
+            1947181,
+            1947181
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy CancelVerifier": {
+          "identical": true,
+          "value": 469647,
+          "values": [
+            469647,
+            469647,
+            469647,
+            469647,
+            469647
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Election": {
+          "identical": true,
+          "value": 3817715,
+          "values": [
+            3817715,
+            3817715,
+            3817715,
+            3817715,
+            3817715
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "approveKeys": {
+          "identical": false,
+          "value": null,
+          "values": [
+            323464,
+            323452,
+            323476,
+            323488,
+            323488
+          ],
+          "nPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "registerBatch (16 leaves)": {
+          "identical": false,
+          "value": null,
+          "values": [
+            868586,
+            868604,
+            868586,
+            868592,
+            868550
+          ],
+          "nPerRun": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "castVote": {
+          "identical": false,
+          "value": null,
+          "values": [
+            472908,
+            472931,
+            472915,
+            472929,
+            472927
+          ],
+          "nPerRun": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "submitCancellation": {
+          "identical": false,
+          "value": null,
+          "values": [
+            291335,
+            291311,
+            291335,
+            291311,
+            291335
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "postAggregate": {
+          "identical": false,
+          "value": null,
+          "values": [
+            553726,
+            553714,
+            553738,
+            553714,
+            553702
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "submitPartial": {
+          "identical": false,
+          "value": null,
+          "values": [
+            649983,
+            649975,
+            649947,
+            649979,
+            649963
+          ],
+          "nPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "finalize": {
+          "identical": false,
+          "value": null,
+          "values": [
+            776446,
+            776458,
+            776458,
+            776446,
+            776470
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "gasDiffers": [
+        "approveKeys",
+        "registerBatch (16 leaves)",
+        "castVote",
+        "submitCancellation",
+        "postAggregate",
+        "submitPartial",
+        "finalize"
+      ]
+    },
+    "10": {
+      "runs": [
+        "e2e_C10_run1.json",
+        "e2e_C10_run2.json",
+        "e2e_C10_run3.json",
+        "e2e_C10_run4.json",
+        "e2e_C10_run5.json"
+      ],
+      "timingUnit": "ms",
+      "timing": {
+        "DKG x3 (5 trustees, JS)": {
+          "n": 5,
+          "mean": 5544.2,
+          "sd": 165.5270370664563,
+          "min": 5450,
+          "max": 5838,
+          "values": [
+            5838,
+            5456,
+            5450,
+            5474,
+            5503
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "escrow proof (voter)": {
+          "n": 5,
+          "mean": 606,
+          "sd": 66.49060083951716,
+          "min": 550,
+          "max": 717,
+          "values": [
+            717,
+            567,
+            550,
+            581,
+            615
+          ],
+          "samplesPerRun": [
+            20,
+            20,
+            20,
+            20,
+            20
+          ],
+          "missingInRuns": 0
+        },
+        "register append proof (EA, 16 leaves)": {
+          "n": 5,
+          "mean": 1146.2,
+          "sd": 104.59302079966905,
+          "min": 1051,
+          "max": 1319,
+          "values": [
+            1319,
+            1106,
+            1163,
+            1051,
+            1092
+          ],
+          "samplesPerRun": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ],
+          "missingInRuns": 0
+        },
+        "vote proof (voter, C=10)": {
+          "n": 5,
+          "mean": 3127,
+          "sd": 247.5600937146373,
+          "min": 2989,
+          "max": 3568,
+          "values": [
+            3568,
+            3052,
+            3012,
+            3014,
+            2989
+          ],
+          "samplesPerRun": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ],
+          "missingInRuns": 0
+        },
+        "cancellation proof (EA)": {
+          "n": 5,
+          "mean": 913.2,
+          "sd": 27.169836215921507,
+          "min": 882,
+          "max": 953,
+          "values": [
+            953,
+            915,
+            895,
+            921,
+            882
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "mix + tags + comparisons (10 ballots, 2 mixers, 16 rounds, JS)": {
+          "n": 5,
+          "mean": 38479.2,
+          "sd": 109.02385060160002,
+          "min": 38403,
+          "max": 38665,
+          "values": [
+            38409,
+            38403,
+            38432,
+            38487,
+            38665
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "audit of mix transcript (JS)": {
+          "n": 5,
+          "mean": 39165.2,
+          "sd": 184.49579941017626,
+          "min": 39034,
+          "max": 39481,
+          "values": [
+            39176,
+            39069,
+            39034,
+            39066,
+            39481
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        },
+        "partial decryption proof (trustee, C=10)": {
+          "n": 5,
+          "mean": 1667.2,
+          "sd": 46.28390649026938,
+          "min": 1600,
+          "max": 1713,
+          "values": [
+            1657,
+            1709,
+            1600,
+            1657,
+            1713
+          ],
+          "samplesPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "missingInRuns": 0
+        },
+        "combine proof (anyone, C=10, T=3)": {
+          "n": 5,
+          "mean": 4978.8,
+          "sd": 219.85267794593724,
+          "min": 4757,
+          "max": 5255,
+          "values": [
+            4935,
+            4792,
+            4757,
+            5255,
+            5155
+          ],
+          "samplesPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ],
+          "missingInRuns": 0
+        }
+      },
+      "gas": {
+        "deploy Poseidon2": {
+          "identical": true,
+          "value": 2157126,
+          "values": [
+            2157126,
+            2157126,
+            2157126,
+            2157126,
+            2157126
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon4": {
+          "identical": true,
+          "value": 3569887,
+          "values": [
+            3569887,
+            3569887,
+            3569887,
+            3569887,
+            3569887
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon5": {
+          "identical": true,
+          "value": 4261625,
+          "values": [
+            4261625,
+            4261625,
+            4261625,
+            4261625,
+            4261625
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Poseidon6": {
+          "identical": true,
+          "value": 5162502,
+          "values": [
+            5162502,
+            5162502,
+            5162502,
+            5162502,
+            5162502
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy VoteVerifier": {
+          "identical": true,
+          "value": 1947217,
+          "values": [
+            1947217,
+            1947217,
+            1947217,
+            1947217,
+            1947217
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy VoteBatchVerifier": {
+          "identical": true,
+          "value": 1772728,
+          "values": [
+            1772728,
+            1772728,
+            1772728,
+            1772728,
+            1772728
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy RegisterVerifier": {
+          "identical": true,
+          "value": 931432,
+          "values": [
+            931432,
+            931432,
+            931432,
+            931432,
+            931432
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy PartialDecVerifier": {
+          "identical": true,
+          "value": 1736371,
+          "values": [
+            1736371,
+            1736371,
+            1736371,
+            1736371,
+            1736371
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy CombineVerifier": {
+          "identical": true,
+          "value": 3523467,
+          "values": [
+            3523467,
+            3523467,
+            3523467,
+            3523467,
+            3523467
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy CancelVerifier": {
+          "identical": true,
+          "value": 469647,
+          "values": [
+            469647,
+            469647,
+            469647,
+            469647,
+            469647
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "deploy Election": {
+          "identical": true,
+          "value": 3823665,
+          "values": [
+            3823665,
+            3823665,
+            3823665,
+            3823665,
+            3823665
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "approveKeys": {
+          "identical": false,
+          "value": null,
+          "values": [
+            323420,
+            323432,
+            323456,
+            323468,
+            323444
+          ],
+          "nPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "registerBatch (16 leaves)": {
+          "identical": false,
+          "value": null,
+          "values": [
+            868552,
+            868528,
+            868534,
+            868528,
+            868522
+          ],
+          "nPerRun": [
+            2,
+            2,
+            2,
+            2,
+            2
+          ]
+        },
+        "castVote": {
+          "identical": false,
+          "value": null,
+          "values": [
+            626217,
+            626208,
+            626214,
+            626201,
+            626213
+          ],
+          "nPerRun": [
+            9,
+            9,
+            9,
+            9,
+            9
+          ]
+        },
+        "submitCancellation": {
+          "identical": false,
+          "value": null,
+          "values": [
+            291392,
+            291380,
+            291380,
+            291380,
+            291392
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "postAggregate": {
+          "identical": false,
+          "value": null,
+          "values": [
+            1012151,
+            1012151,
+            1012175,
+            1012211,
+            1012187
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        "submitPartial": {
+          "identical": false,
+          "value": null,
+          "values": [
+            1039258,
+            1039274,
+            1039246,
+            1039274,
+            1039274
+          ],
+          "nPerRun": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ]
+        },
+        "finalize": {
+          "identical": false,
+          "value": null,
+          "values": [
+            1224453,
+            1224477,
+            1224477,
+            1224465,
+            1224465
+          ],
+          "nPerRun": [
+            1,
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "gasDiffers": [
+        "approveKeys",
+        "registerBatch (16 leaves)",
+        "castVote",
+        "submitCancellation",
+        "postAggregate",
+        "submitPartial",
+        "finalize"
+      ]
+    }
+  },
+  "mix": {
+    "runs": [
+      "mix_run1.json",
+      "mix_run2.json",
+      "mix_run3.json",
+      "mix_run4.json",
+      "mix_run5.json"
+    ],
+    "timingUnit": "ms",
+    "timing": {
+      "shuffle": {
+        "n": 5,
+        "mean": 12309.4,
+        "sd": 1306.172576652871,
+        "min": 11639,
+        "max": 14641,
+        "values": [
+          11693,
+          11707,
+          11639,
+          14641,
+          11867
+        ]
+      },
+      "tags": {
+        "n": 5,
+        "mean": 5163.6,
+        "sd": 65.69094305914629,
+        "min": 5082,
+        "max": 5246,
+        "values": [
+          5082,
+          5159,
+          5122,
+          5209,
+          5246
+        ]
+      },
+      "comparisons": {
+        "n": 5,
+        "mean": 13199.4,
+        "sd": 833.6586831551626,
+        "min": 12753,
+        "max": 14679,
+        "values": [
+          12773,
+          12753,
+          12783,
+          14679,
+          13009
+        ]
+      }
+    },
+    "otherStatsDiffer": []
+  }
+}

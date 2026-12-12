@@ -48,19 +48,19 @@
       "n": 1
     },
     "approveKeys": {
-      "mean": 323452,
+      "mean": 323488,
       "n": 3
     },
     "registerBatch (16 leaves)": {
-      "mean": 868502,
+      "mean": 868574,
       "n": 2
     },
     "castVote": {
-      "mean": 472921,
+      "mean": 472919,
       "n": 9
     },
     "submitCancellation": {
-      "mean": 291335,
+      "mean": 291347,
       "n": 1
     },
     "postAggregate": {
@@ -68,7 +68,7 @@
       "n": 1
     },
     "submitPartial": {
-      "mean": 649959,
+      "mean": 649967,
       "n": 3
     },
     "finalize": {
@@ -78,39 +78,35 @@
   },
   "ms": {
     "DKG x3 (5 trustees, JS)": {
-      "mean": 5402,
+      "mean": 5459,
       "n": 1
     },
     "escrow proof (voter)": {
-      "mean": 565,
+      "mean": 540,
       "n": 20
     },
     "register append proof (EA, 16 leaves)": {
-      "mean": 1071,
+      "mean": 1018,
       "n": 2
     },
     "vote proof (voter, C=5)": {
-      "mean": 1827,
+      "mean": 1761,
       "n": 9
     },
     "cancellation proof (EA)": {
-      "mean": 884,
+      "mean": 866,
       "n": 1
     },
-    "mix + tags + comparisons (10 ballots, 2 mixers, 16 rounds, JS)": {
-      "mean": 30482,
-      "n": 1
-    },
-    "audit of mix transcript (JS)": {
-      "mean": 31496,
+    "tagging + filter (10 ballots, JS)": {
+      "mean": 5740,
       "n": 1
     },
     "partial decryption proof (trustee, C=5)": {
-      "mean": 922,
+      "mean": 866,
       "n": 3
     },
     "combine proof (anyone, C=5, T=3)": {
-      "mean": 2916,
+      "mean": 2833,
       "n": 1
     }
   }

@@ -1,0 +1,194 @@
+
+
+  Batch submission (C=5, sizes 1/4/8/16/32/64)
+      castVote: 503,304 gas
+    ✔ single castVote (baseline) (2061ms)
+    ✔ rejects a batch with one invalid proof, and a batch that repeats a tag (8009ms)
+      1 ballots: 580,712 gas total, 580,712 per ballot
+    ✔ batch of 1 (2031ms)
+      4 ballots: 970,434 gas total, 242,609 per ballot
+    ✔ batch of 4 (8240ms)
+      8 ballots: 1,498,183 gas total, 187,273 per ballot
+    ✔ batch of 8 (16053ms)
+      16 ballots: 2,584,332 gas total, 161,521 per ballot
+    ✔ batch of 16 (32815ms)
+      32 ballots: 4,901,045 gas total, 153,158 per ballot
+    ✔ batch of 32 (76663ms)
+      64 ballots: 10,380,974 gas total, 162,203 per ballot
+    ✔ batch of 64 (145461ms)
+┌─────────┬───────┬──────────┬──────────────┬──────────┬──────────────────┐
+│ (index) │ batch │ gasTotal │ gasPerBallot │ saving   │ proveMsPerBallot │
+├─────────┼───────┼──────────┼──────────────┼──────────┼──────────────────┤
+│ 0       │ 1     │ 580712   │ 580712       │ '-15.4%' │ 2017             │
+│ 1       │ 4     │ 970434   │ 242609       │ '51.8%'  │ 2051             │
+│ 2       │ 8     │ 1498183  │ 187273       │ '62.8%'  │ 2003             │
+│ 3       │ 16    │ 2584332  │ 161521       │ '67.9%'  │ 2047             │
+│ 4       │ 32    │ 4901045  │ 153158       │ '69.6%'  │ 2389             │
+│ 5       │ 64    │ 10380974 │ 162203       │ '67.8%'  │ 2269             │
+└─────────┴───────┴──────────┴──────────────┴──────────┴──────────────────┘
+
+  Election core protocol (C=5, 3-of-5 trustees, batch size 1)
+    ✔ deploys and approves keys with T trustee signatures (110ms)
+    ✔ registers voters in proven batches (escrow proofs checked by the EA) (16090ms)
+    ✔ freezes the root at registration close
+    ✔ accepts valid ballots from any relayer and supports re-voting across epochs (17774ms)
+    ✔ rejects replayed tags, stale epochs, altered ciphertexts and forged roots (5808ms)
+ERROR:  4 Error in template Vote_400 line: 200
+
+    ✔ cannot prove ballots outside the choice space (482ms)
+    ✔ in-person override: the EA posts an anonymous, proven cancellation entry (921ms)
+      result: 39, 5, 0, 13, 13 | expected: 39, 5, 0, 13, 13
+    ✔ tallies: blinded tags, latest-ballot filter, audit, proven partial decryptions and result (17436ms)
+{
+  "C": 5,
+  "T": 3,
+  "trustees": 5,
+  "gas": {
+    "deploy Poseidon2": {
+      "mean": 2157126,
+      "n": 1
+    },
+    "deploy Poseidon4": {
+      "mean": 3569887,
+      "n": 1
+    },
+    "deploy Poseidon5": {
+      "mean": 4261625,
+      "n": 1
+    },
+    "deploy Poseidon6": {
+      "mean": 5162502,
+      "n": 1
+    },
+    "deploy VoteVerifier": {
+      "mean": 1246744,
+      "n": 1
+    },
+    "deploy VoteBatchVerifier": {
+      "mean": 1355027,
+      "n": 1
+    },
+    "deploy RegisterVerifier": {
+      "mean": 931432,
+      "n": 1
+    },
+    "deploy PartialDecVerifier": {
+      "mean": 1036555,
+      "n": 1
+    },
+    "deploy CombineVerifier": {
+      "mean": 1947181,
+      "n": 1
+    },
+    "deploy CancelVerifier": {
+      "mean": 469647,
+      "n": 1
+    },
+    "deploy Election": {
+      "mean": 3817703,
+      "n": 1
+    },
+    "approveKeys": {
+      "mean": 323488,
+      "n": 3
+    },
+    "registerBatch (16 leaves)": {
+      "mean": 868574,
+      "n": 2
+    },
+    "castVote": {
+      "mean": 472919,
+      "n": 9
+    },
+    "submitCancellation": {
+      "mean": 291347,
+      "n": 1
+    },
+    "postAggregate": {
+      "mean": 553738,
+      "n": 1
+    },
+    "submitPartial": {
+      "mean": 649967,
+      "n": 3
+    },
+    "finalize": {
+      "mean": 776470,
+      "n": 1
+    }
+  },
+  "ms": {
+    "DKG x3 (5 trustees, JS)": {
+      "mean": 5459,
+      "n": 1
+    },
+    "escrow proof (voter)": {
+      "mean": 540,
+      "n": 20
+    },
+    "register append proof (EA, 16 leaves)": {
+      "mean": 1018,
+      "n": 2
+    },
+    "vote proof (voter, C=5)": {
+      "mean": 1761,
+      "n": 9
+    },
+    "cancellation proof (EA)": {
+      "mean": 866,
+      "n": 1
+    },
+    "tagging + filter (10 ballots, JS)": {
+      "mean": 5740,
+      "n": 1
+    },
+    "partial decryption proof (trustee, C=5)": {
+      "mean": 866,
+      "n": 3
+    },
+    "combine proof (anyone, C=5, T=3)": {
+      "mean": 2833,
+      "n": 1
+    }
+  }
+}
+
+  Phase 5 v2: mix, tag, cancel, keep latest (off-chain)
+      stats: {"ballots":9,"cancelEntries":1,"droppedByCancel":1,"comparisons":3,"counted":5,"ms":{"mix":11688,"tags":5124,"comparisons":12908}}
+      result: 7, 20, 23 | expected: 7, 20, 23
+    ✔ runs the mix-and-filter and counts the latest ballot of every non-cancelled voter (30393ms)
+      audit: 32552 ms
+    ✔ passes the public audit (32555ms)
+    ✔ detects a mixer that alters a ciphertext (339ms)
+    ✔ detects a mixer that drops a ballot (5489ms)
+    ✔ detects a flipped comparison and a wrong kept set (55604ms)
+    ✔ detects a forged tag (11491ms)
+
+  Ballot rules with one circuit (C=5)
+ERROR:  4 Error in template Vote_400 line: 176
+
+    ✔ ranking: a permutation of 1..5 is accepted, a tie is not (2684ms)
+ERROR:  4 Error in template Vote_400 line: 162
+
+    ✔ approval: 0/1 per candidate (2404ms)
+ERROR:  4 Error in template Vote_400 line: 200
+
+    ✔ quadratic: cost is the sum of squares (budget 25) (2480ms)
+ERROR:  4 Error in template Vote_400 line: 200
+
+    ✔ weighted: the budget is the voter's registered weight (9) (2475ms)
+
+  Phase 5 tag: z*nf*H, not nf*Z
+    ✔ uses a nullifier base H that is in the subgroup and differs from G
+    ✔ each voter's ballot tags equal z*nf*H and never nf*Z (125ms)
+    ✔ the cancellation tag also equals z*nf*H for the cancelled voter, not nf*Z
+
+  Ballot tag tau = H(enf), not derivable from sk
+    ✔ two ballots of the same voter, same epoch and same choice, have different tau; tau = H(enf) (399ms)
+    ✔ tau cannot be recomputed from sk alone (1018ms)
+    ✔ a valid ballot with a changed tau is rejected on-chain; the unchanged one is accepted once (2525ms)
+    ✔ epoch stays bound to the proof: re-posting a ballot under the next epoch is rejected (2311ms)
+
+
+  33 passing (9m)
+

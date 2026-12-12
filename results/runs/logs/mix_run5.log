@@ -1,0 +1,16 @@
+
+
+  Phase 5 v2: mix, tag, cancel, keep latest (off-chain)
+      stats: {"ballots":9,"cancelEntries":1,"droppedByCancel":1,"comparisons":3,"counted":5,"ms":{"mix":11867,"tags":5246,"comparisons":13009}}
+      result: 7, 20, 23 | expected: 7, 20, 23
+    ✔ runs the mix-and-filter and counts the latest ballot of every non-cancelled voter (30806ms)
+      audit: 32745 ms
+    ✔ passes the public audit (32747ms)
+    ✔ detects a mixer that alters a ciphertext (350ms)
+    ✔ detects a mixer that drops a ballot (5555ms)
+    ✔ detects a flipped comparison and a wrong kept set (55179ms)
+    ✔ detects a forged tag (11340ms)
+
+
+  6 passing (2m)
+

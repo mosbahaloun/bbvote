@@ -1,0 +1,65 @@
+{
+  "C": 2,
+  "T": 3,
+  "trustees": 5,
+  "gas": {
+    "deploy Election": {
+      "mean": 3156766,
+      "n": 1
+    },
+    "approveKeys": {
+      "mean": 323439,
+      "n": 3
+    },
+    "registerBatch (16 leaves)": {
+      "mean": 536815,
+      "n": 2
+    },
+    "castVote": {
+      "mean": 379337,
+      "n": 9
+    },
+    "postAggregate": {
+      "mean": 278340,
+      "n": 1
+    },
+    "submitPartial": {
+      "mean": 416622,
+      "n": 3
+    },
+    "finalize": {
+      "mean": 492627,
+      "n": 1
+    }
+  },
+  "ms": {
+    "DKG x3 (5 trustees, JS)": {
+      "mean": 5436,
+      "n": 1
+    },
+    "escrow proof (voter)": {
+      "mean": 560,
+      "n": 20
+    },
+    "register append proof (EA, 16 leaves)": {
+      "mean": 1050,
+      "n": 2
+    },
+    "vote proof (voter, C=2)": {
+      "mean": 1463,
+      "n": 9
+    },
+    "tagging + filter (10 ballots, JS)": {
+      "mean": 5179,
+      "n": 1
+    },
+    "partial decryption proof (trustee, C=2)": {
+      "mean": 459,
+      "n": 3
+    },
+    "combine proof (anyone, C=2, T=3)": {
+      "mean": 1014,
+      "n": 1
+    }
+  }
+}

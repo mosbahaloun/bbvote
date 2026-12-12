@@ -1,0 +1,16 @@
+vote: non-linear constraints: 43737
+vote: linear constraints: 0
+vote: public inputs: 48
+partialdec: non-linear constraints: 23786
+partialdec: linear constraints: 0
+partialdec: public inputs: 42
+combine: non-linear constraints: 72469
+combine: linear constraints: 0
+combine: public inputs: 93
+keys ready: register -> RegisterVerifier
+keys ready: escrow -> EscrowVerifier
+keys ready: cancel -> CancelVerifier
+keys ready: vote -> VoteVerifier
+keys ready: partialdec -> PartialDecVerifier
+keys ready: combine -> CombineVerifier
+VoteBatchVerifier.sol written (N = 48 public inputs)

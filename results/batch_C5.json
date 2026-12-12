@@ -7,42 +7,42 @@
       "gasTotal": 580712,
       "gasPerBallot": 580712,
       "saving": "-15.4%",
-      "proveMsPerBallot": 2025
+      "proveMsPerBallot": 2017
     },
     {
       "batch": 4,
-      "gasTotal": 970338,
-      "gasPerBallot": 242585,
+      "gasTotal": 970434,
+      "gasPerBallot": 242609,
       "saving": "51.8%",
-      "proveMsPerBallot": 2028
+      "proveMsPerBallot": 2051
     },
     {
       "batch": 8,
-      "gasTotal": 1498087,
-      "gasPerBallot": 187261,
+      "gasTotal": 1498183,
+      "gasPerBallot": 187273,
       "saving": "62.8%",
-      "proveMsPerBallot": 1997
+      "proveMsPerBallot": 2003
     },
     {
       "batch": 16,
-      "gasTotal": 2584392,
-      "gasPerBallot": 161525,
+      "gasTotal": 2584332,
+      "gasPerBallot": 161521,
       "saving": "67.9%",
-      "proveMsPerBallot": 2063
+      "proveMsPerBallot": 2047
     },
     {
       "batch": 32,
-      "gasTotal": 4900889,
-      "gasPerBallot": 153153,
+      "gasTotal": 4901045,
+      "gasPerBallot": 153158,
       "saving": "69.6%",
-      "proveMsPerBallot": 2045
+      "proveMsPerBallot": 2389
     },
     {
       "batch": 64,
-      "gasTotal": 10381382,
-      "gasPerBallot": 162209,
+      "gasTotal": 10380974,
+      "gasPerBallot": 162203,
       "saving": "67.8%",
-      "proveMsPerBallot": 2018
+      "proveMsPerBallot": 2269
     }
   ]
 }

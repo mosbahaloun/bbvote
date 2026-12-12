@@ -1,0 +1,23 @@
+{
+  "run": 5,
+  "C": 3,
+  "mixers": 2,
+  "rounds": 16,
+  "ms": {
+    "shuffle": 11867,
+    "tags": 5246,
+    "comparisons": 13009
+  },
+  "stats": {
+    "ballots": 9,
+    "cancelEntries": 1,
+    "droppedByCancel": 1,
+    "comparisons": 3,
+    "counted": 5,
+    "ms": {
+      "mix": 11867,
+      "tags": 5246,
+      "comparisons": 13009
+    }
+  }
+}
